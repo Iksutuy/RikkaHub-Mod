@@ -15,6 +15,10 @@ Click to join our Discord server 👉 [【RikkaHub】](https://discord.gg/9weBqx
 > [rikkahub/rikkahub](https://github.com/rikkahub/rikkahub). Build, upstream-sync and release conventions are in
 > [docs/repository-management.md](docs/repository-management.md).
 
+## 🧩 Release Notes
+
+- [3.5.1-mod.1](docs/releases/3.5.1-mod.1.md): first formal release; adds Tavily multi-key rotation. Signed with the RikkaHub-Mod key; uninstall the official app before installing.
+
 <p align="center">
   <a href="https://sub2api.sin.fan/?utm_source=github&utm_medium=sponsor&utm_campaign=rikkahub"><img src="docs/sponsors/miyu-banner.svg" alt="MIYU's AI：感谢 MIYU's AI 为本项目开发者提供模型使用赞助！0.04 倍率不降智 GPT，0.65 倍率满血 CC Max，散客可用，注册可申请试用额度" width="640" /></a>
 </p>

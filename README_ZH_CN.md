@@ -13,6 +13,10 @@
 > [!NOTE]
 > 本仓库是 [RikkaHub-Mod](https://github.com/Iksutuy/RikkaHub-Mod)，基于 [rikkahub/rikkahub](https://github.com/rikkahub/rikkahub) 的个人修改版。构建、上游同步与发布约定见 [docs/repository-management.md](docs/repository-management.md)。
 
+## 🧩 更新说明
+
+- [3.5.1-mod.1](docs/releases/3.5.1-mod.1.md)：首个正式版，新增 Tavily 多 Key 轮换；使用 RikkaHub-Mod 独立签名，需先卸载官方版。
+
 <p align="center">
   <a href="https://sub2api.sin.fan/?utm_source=github&utm_medium=sponsor&utm_campaign=rikkahub"><img src="docs/sponsors/miyu-banner.svg" alt="MIYU's AI：感谢 MIYU's AI 为本项目开发者提供模型使用赞助！0.04 倍率不降智 GPT，0.65 倍率满血 CC Max，散客可用，注册可申请试用额度" width="640" /></a>
 </p>
