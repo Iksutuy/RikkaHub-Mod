@@ -61,12 +61,22 @@ export ANDROID_USER_HOME=/root/Projects/.tools/android-user-home
 构建日志中的 Kotlin daemon `Read-only file system` 报错来自 `/root/.local/share/kotlin/daemon`，
 不会导致构建失败；后续可通过设置可写的 `HOME`/`XDG_DATA_HOME` 消除。
 
+## CI and cloud builds
+
+- `.github/workflows/ci.yml` 在 push 到 `master`、PR 到 `master` 以及手工 `workflow_dispatch` 时运行；
+  使用 JDK 21、Node 22 + pnpm 11，安装 web-ui 依赖后构建 debug APK、运行 search/app 单测与
+  `spotlessCheck`，并把 `app/build/outputs/apk/github/debug/*.apk` 上传为 artifact
+  `rikkahub-mod-github-debug`。
+- CI 不提交真实 Firebase 配置：有仓库 secret `GOOGLE_SERVICES_JSON` 时写为
+  `app/google-services.json`，否则复制 `.github/ci/google-services.json` 占位文件。
+- 上游 `release.yml` / `daily-build.yml` 在 fork 中保持禁用（依赖上游 secrets）。
+
 ## Versioning and releases
 
 - 版本号在 `app/build.gradle.kts` 的 `versionCode` / `versionName`。上游以不带 `v` 的 `X.Y.Z` tag
   触发 `release.yml`，校验 tag 与 `versionName` 一致并上传 Google Play。
 - Upstream 的 `release.yml` / `daily-build.yml` 依赖上游 secrets，不能在 fork 直接复用；fork 的
-  发布流程与版本规则待首个功能需求确认后再定。
+  发布流程与版本规则仍待确定。
 - 正式发布签名材料尚未配置；配置前不得用 debug 签名或临时密钥顶替 release 构建。
 - `applicationId` 保持 `me.rerere.rikkahub`（debug 变体为 `me.rerere.rikkahub.debug`）。
   release 包与官方签名不同，不能覆盖安装官方版；需先卸载官方版（本地数据不互通）。
