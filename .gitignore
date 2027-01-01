@@ -11,3 +11,5 @@ local.properties
 .cursor
 .history
 .kotlin
+# Fork-local notes (not committed)
+/docs/local/

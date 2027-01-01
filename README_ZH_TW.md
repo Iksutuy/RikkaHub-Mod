@@ -10,6 +10,9 @@
 
 </div>
 
+> [!NOTE]
+> 本倉庫是 [RikkaHub-Mod](https://github.com/Iksutuy/RikkaHub-Mod)，基於 [rikkahub/rikkahub](https://github.com/rikkahub/rikkahub) 的個人修改版。建置、上游同步與發布約定見 [docs/repository-management.md](docs/repository-management.md)。
+
 <p align="center">
   <a href="https://sub2api.sin.fan/?utm_source=github&utm_medium=sponsor&utm_campaign=rikkahub"><img src="docs/sponsors/miyu-banner-tw.svg" alt="MIYU's AI：感謝 MIYU's AI 為本專案開發者提供模型使用贊助！0.04 倍率不降智 GPT，0.65 倍率滿血 CC Max，散客可用，註冊可申請試用額度" width="640" /></a>
 </p>
