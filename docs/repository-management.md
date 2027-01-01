@@ -70,14 +70,19 @@ export ANDROID_USER_HOME=/root/Projects/.tools/android-user-home
 - CI 不提交真实 Firebase 配置：有仓库 secret `GOOGLE_SERVICES_JSON` 时写为
   `app/google-services.json`，否则复制 `.github/ci/google-services.json` 占位文件。
 - 上游 `release.yml` / `daily-build.yml` 在 fork 中保持禁用（依赖上游 secrets）。
+- `.github/workflows/release-fork.yml` 在推送 `*-mod.*` tag 时构建签名 release APK 并创建正式
+  GitHub Release；发布说明从 `docs/releases/<tag>.md` 读取，产物为
+  `rikkahub-mod-<tag>-arm64-v8a.apk`、`rikkahub-mod-<tag>-universal.apk` 与 `mapping-<tag>.zip`。
 
 ## Versioning and releases
 
-- 版本号在 `app/build.gradle.kts` 的 `versionCode` / `versionName`。上游以不带 `v` 的 `X.Y.Z` tag
-  触发 `release.yml`，校验 tag 与 `versionName` 一致并上传 Google Play。
-- Upstream 的 `release.yml` / `daily-build.yml` 依赖上游 secrets，不能在 fork 直接复用；fork 的
-  发布流程与版本规则仍待确定。
-- 正式发布签名材料尚未配置；配置前不得用 debug 签名或临时密钥顶替 release 构建。
+- 版本号在 `app/build.gradle.kts` 的 `versionCode` / `versionName`。
+- Fork 版本规则：`<上游版本>-mod.<序号>`（如 `3.5.1-mod.1`），每次发布递增 `versionCode`（首个为 206）；
+  tag 与 `versionName` 必须一致，且先提交 `docs/releases/<tag>.md`。
+- 发布流程：合并发布 PR 后推送 tag → CI 构建签名 release APK → 自动创建 GitHub Release。
+- Release 签名使用仓库外生成的 keystore，通过 GitHub Actions secrets 注入：
+  `RELEASE_KEYSTORE_BASE64`、`RELEASE_STORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。
+  不得改用 debug 签名或临时密钥。
 - `applicationId` 保持 `me.rerere.rikkahub`（debug 变体为 `me.rerere.rikkahub.debug`）。
   release 包与官方签名不同，不能覆盖安装官方版；需先卸载官方版（本地数据不互通）。
 - 许可证：上游为 AGPL-3.0，fork 保持 AGPL-3.0，不改许可证。
