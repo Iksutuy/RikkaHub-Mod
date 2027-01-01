@@ -1,6 +1,7 @@
 package me.rerere.rikkahub.ui.pages.setting
 
 import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Play
 import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.animation.animateContentSize
@@ -30,6 +31,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -359,23 +361,86 @@ private fun SearchTestSection(
     }
 }
 
+private const val TAVILY_API_KEY_SEPARATOR = "\n"
+private val TAVILY_API_KEY_SPLIT_REGEX = Regex("[\\s,]+")
+
+/**
+ * 把 Tavily options 的 apiKey 拆成多个输入框的值。
+ * 兼容旧版在同一输入框内用空白或逗号分隔多个 key 的写法；空配置返回一个空输入框。
+ */
+internal fun splitTavilyApiKeys(apiKey: String): List<String> {
+    return apiKey
+        .split(TAVILY_API_KEY_SPLIT_REGEX)
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .ifEmpty { listOf("") }
+}
+
+/**
+ * 把多个密钥输入框的值合并回 TavilyOptions.apiKey（换行分隔）。
+ * KeyRoulette 按空白/逗号拆分 key，因此这些 key 会在每次搜索/抓取请求间轮换。
+ */
+internal fun joinTavilyApiKeys(apiKeys: List<String>): String =
+    apiKeys.joinToString(TAVILY_API_KEY_SEPARATOR)
+
 @Composable
 internal fun TavilyOptions(
     options: SearchServiceOptions.TavilyOptions,
     onUpdateOptions: (SearchServiceOptions.TavilyOptions) -> Unit
 ) {
+    var apiKeys by remember(options.id) { mutableStateOf(splitTavilyApiKeys(options.apiKey)) }
+
+    fun updateApiKeys(keys: List<String>) {
+        apiKeys = keys
+        onUpdateOptions(options.copy(apiKey = joinTavilyApiKeys(keys)))
+    }
+
     FormItem(
         label = {
             Text(stringResource(R.string.search_detail_api_key))
         }
     ) {
-        OutlinedTextField(
-            value = options.apiKey,
-            onValueChange = {
-                onUpdateOptions(options.copy(apiKey = it))
-            },
-            modifier = Modifier.fillMaxWidth()
-        )
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            apiKeys.forEachIndexed { index, apiKey ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = apiKey,
+                        onValueChange = { newValue ->
+                            updateApiKeys(
+                                apiKeys.toMutableList().apply { this[index] = newValue }
+                            )
+                        },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true
+                    )
+                    if (apiKeys.size > 1) {
+                        IconButton(
+                            onClick = {
+                                updateApiKeys(apiKeys.filterIndexed { i, _ -> i != index })
+                            }
+                        ) {
+                            Icon(
+                                imageVector = HugeIcons.Delete01,
+                                contentDescription = stringResource(R.string.delete)
+                            )
+                        }
+                    }
+                }
+            }
+            TextButton(
+                onClick = { updateApiKeys(apiKeys + "") }
+            ) {
+                Icon(HugeIcons.Add01, contentDescription = null)
+                Text(stringResource(R.string.search_detail_add_api_key))
+            }
+        }
     }
 
     FormItem(

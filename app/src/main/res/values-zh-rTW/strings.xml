@@ -538,6 +538,7 @@
   <string name="safe_mode_title">安全模式</string>
   <string name="search_ability_scrape">爬取</string>
   <string name="search_ability_search">搜尋</string>
+  <string name="search_detail_add_api_key">新增 Key</string>
   <string name="search_detail_api_key">API 金鑰</string>
   <string name="search_detail_api_url">API URL</string>
   <string name="search_detail_custom_search_placeholder">我的自訂搜尋</string>

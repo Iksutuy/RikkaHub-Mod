@@ -549,6 +549,7 @@
   <string name="safe_mode_title">Safe Mode</string>
   <string name="search_ability_scrape">Scrape</string>
   <string name="search_ability_search">Search</string>
+  <string name="search_detail_add_api_key">Add Key</string>
   <string name="search_detail_api_key">API Key</string>
   <string name="search_detail_api_url">API URL</string>
   <string name="search_detail_custom_search_placeholder">My Custom Search</string>
